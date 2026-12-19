@@ -1,31 +1,34 @@
+
 class Solution {
 public:
     int longestCommonPrefix(vector<int>& arr1, vector<int>& arr2) {
-        unordered_set<int> prefixes;
+        unordered_set<int> st;
 
-        for (int x : arr1) {
-            while (x > 0) {
-                prefixes.insert(x);
-                x /= 10;
+        // Store all prefixes of arr1
+        for (int num : arr1) {
+            while (num > 0) {
+                st.insert(num);
+                num /= 10;
             }
         }
 
         int ans = 0;
 
-        for (int x : arr2) {
-            while (x > 0) {
-                if (prefixes.count(x)) {
-                    int len = to_string(x).length();
-                    ans = max(ans, len);
-                    break;
+        // Check prefixes of arr2
+        for (int num : arr2) {
+            while (num > 0) {
+                if (st.count(num)) {
+                    ans = max(ans, (int)to_string(num).size());
                 }
-                x /= 10;
+
+                num /= 10;
             }
         }
 
         return ans;
     }
 };
+
 
 // Synced seamlessly with LeetHub Pro
 // Pro features: https://bit.ly/leethubpro | Free version: https://bit.ly/leethubv4
