@@ -9,7 +9,6 @@ class Solution {
             int complement = (24 - rem) % 24;
 
             count += freq[complement];
-
             freq[rem]++;
         }
 
