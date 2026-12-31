@@ -2,17 +2,24 @@
 class Solution {
 public:
     char findTheDifference(string s, string t) {
-        char ans = 0;
+        int freq[26] = {0};
 
+        // Count characters in s
         for (char ch : s) {
-            ans ^= ch;
+            freq[ch - 'a']++;
         }
 
+        // Subtract characters from t
         for (char ch : t) {
-            ans ^= ch;
+            freq[ch - 'a']--;
+
+            // Extra character found
+            if (freq[ch - 'a'] < 0) {
+                return ch;
+            }
         }
 
-        return ans;
+        return ' ';
     }
 };
 
